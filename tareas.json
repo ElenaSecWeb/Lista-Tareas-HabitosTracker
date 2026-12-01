@@ -1,8 +1,26 @@
 [
-{
-"id": 999,
-"texto": "Dejar esta tarea para que no falle la carga de la página",
-"hecha": false,
-"tipo": "normal"
-}
+    {
+        "id": 999,
+        "texto": "Dejar esta tarea para que no falle la carga de la página",
+        "hecha": false,
+        "tipo": "normal"
+    },
+    {
+        "id": 1000,
+        "texto": "Llamar a Digestivo",
+        "hecha": false,
+        "tipo": "urgente"
+    },
+    {
+        "id": 1001,
+        "texto": "Llamar a Digestivo",
+        "hecha": false,
+        "tipo": "urgente"
+    },
+    {
+        "id": 1002,
+        "texto": "Llamar a Digestivo",
+        "hecha": false,
+        "tipo": "urgente"
+    }
 ]
