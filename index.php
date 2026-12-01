@@ -6,16 +6,15 @@ require_once 'src/AlmacenJson.php';
 
 $almacen = new AlmacenJson('tareas.json');
 $tareas = $almacen->cargar();
+$mensaje = '';
 
-// Si se envía el formulario, añadimos una nueva tarea
 if ($_POST['accion'] ?? '' === 'nueva') {
  $texto = trim($_POST['texto'] ?? '');
 
  if ($texto === '') {
- echo '<p><em>Escribe el texto de la tarea.</em></p>';
+ $mensaje = 'Escribe el texto de la tarea';
  } else {
- // Calculamos el nuevo ID recorriendo las tareas
-$id = 1;
+ $id = 1;
  foreach ($tareas as $t) {
  if ($t->getId() >= $id) {
  $id = $t->getId() + 1;
@@ -23,15 +22,10 @@ $id = 1;
  }
 
  $urgente = isset($_POST['urgente']);
-
- if ($urgente) {
- $tarea = new TareaUrgente($id, $texto, false);
- } else {
- $tarea = new Tarea($id, $texto, false);
- }
-
+ $tarea = $urgente ? new TareaUrgente($id, $texto, false) : new Tarea($id, $texto, false);
  $tareas[] = $tarea;
  $almacen->guardar($tareas);
+ $mensaje = 'Tarea añadida';
  }
 }
 ?>
@@ -42,9 +36,12 @@ $id = 1;
  <title>Mis tareas</title>
 </head>
 <body>
- <h1>Mis tareas pendientes</h1>
+ <h1>Lista de tareas</h1>
 
- <form method="post">
+ <?php if ($mensaje): ?>
+<p><em><?= htmlspecialchars($mensaje) ?></em></p>
+ <?php endif; ?>
+<form method="post">
  <input type="hidden" name="accion" value="nueva">
  <input type="text" name="texto" placeholder="Escribe una tarea" required>
  <label>
