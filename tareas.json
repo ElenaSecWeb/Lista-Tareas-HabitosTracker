@@ -1,11 +1,5 @@
 [
     {
-        "id": 999,
-        "texto": "Dejar esta tarea para que no falle la carga de la página",
-        "hecha": false,
-        "tipo": "normal"
-    },
-    {
         "id": 1000,
         "texto": "Llamar a Digestivo",
         "hecha": false,
@@ -13,13 +7,25 @@
     },
     {
         "id": 1001,
-        "texto": "Llamar a Digestivo",
+        "texto": "escribir a profesores",
         "hecha": false,
         "tipo": "urgente"
     },
     {
-        "id": 1002,
-        "texto": "Llamar a Digestivo",
+        "id": 1003,
+        "texto": "comprar muñeco nieve decoración",
+        "hecha": false,
+        "tipo": "normal"
+    },
+    {
+        "id": 1004,
+        "texto": "pasar fechas a agenda",
+        "hecha": false,
+        "tipo": "normal"
+    },
+    {
+        "id": 1005,
+        "texto": "entrenar",
         "hecha": false,
         "tipo": "urgente"
     }
