@@ -8,95 +8,230 @@ $almacen = new AlmacenJson('tareas.json');
 $tareas = $almacen->cargar();
 $mensaje = '';
 
-// Procesar acciones POST
+// Procesar POST
 if ($_POST['accion'] ?? '' === 'nueva') {
-    $texto = trim($_POST['texto'] ?? '');
-
-    if ($texto === '') {
-        $mensaje = 'Escribe el texto de la tarea';
-    } else {
-        $id = 1;
-        foreach ($tareas as $t) {
-            if ($t->getId() >= $id) {
-                $id = $t->getId() + 1;
-            }
-        }
-
-        $urgente = isset($_POST['urgente']);
-        $tarea = $urgente ? new TareaUrgente($id, $texto, false) : new Tarea($id, $texto, false);
-        $tareas[] = $tarea;
-        $almacen->guardar($tareas);
-        $mensaje = 'Tarea añadida';
-    }
+ $texto = trim($_POST['texto'] ?? '');
+ if ($texto === '') {
+ $mensaje = 'Escribe el texto de la tarea';
+ } else {
+ $id = 1;
+ foreach ($tareas as $t) {
+ if ($t->getId() >= $id) $id = $t->getId() + 1;
+ }
+ $urgente = isset($_POST['urgente']);
+ $tarea = $urgente ? new TareaUrgente($id, $texto, false) : new Tarea($id, $texto, false);
+ $tareas[] = $tarea;
+ $almacen->guardar($tareas);
+ $mensaje = 'Tarea añadida';
+ }
 }
 
 if (($_POST['accion'] ?? '') === 'completar') {
-    $id = (int) $_POST['id'];
-    foreach ($tareas as $tarea) {
-        if ($tarea->getId() === $id) {
-            $tarea->marcarHecha();
-            break;
-        }
-    }
-    $almacen->guardar($tareas);
-    $mensaje = 'Tarea completada';
+ $id = (int) $_POST['id'];
+ foreach ($tareas as $t) {
+ if ($t->getId() === $id) $t->marcarHecha();
+ }
+ $almacen->guardar($tareas);
+ $mensaje = 'Tarea completada';
 }
 
 if (($_POST['accion'] ?? '') === 'borrar') {
-    $id = (int) $_POST['id'];
-    $tareas = array_filter($tareas, function ($t) use ($id) {
-        return $t->getId() !== $id;
-    });
-    $almacen->guardar($tareas);
-    $mensaje = 'Tarea eliminada';
+ $id = (int) $_POST['id'];
+ $tareas = array_filter($tareas, fn($t) => $t->getId() !== $id);
+ $almacen->guardar($tareas);
+ $mensaje = 'Tarea eliminada';
+}
+
+// Redirección para evitar reenvíos
+if ($_POST && $mensaje) {
+ header('Location: .');
+ exit;
 }
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Mis tareas</title>
-    <style>
-        .urgente { color: #d32f2f; font-weight: bold; }
-.hecha { text-decoration: line-through; color: #757575; }
-</style>
+ <meta charset="UTF-8">
+ <title>Mis tareas</title>
+ <style>
+  html, body {
+   height: 100%;
+   margin: 0;
+   padding: 0;
+   background: linear-gradient(135deg, #28344F 0%, #65637A 25%, #C1AC9A 50%, #B0A6A3 75%, #8E939E 100%);
+font-family: 'Segoe UI', sans-serif;
+   color: #1a1a1a;
+}
+
+  .container {
+   max-width: 600px;
+   margin: 40px auto;
+   padding: 0 20px;
+  }
+
+  h1 {
+   text-align: center;
+   font-size: 24px;
+   font-weight: 600;
+   margin-bottom: 24px;
+   color: #1a1a1a;
+}
+
+  .mensaje {
+   text-align: center;
+   padding: 10px;
+   background-color: rgba(255, 255, 255, 0.2);
+   border-radius: 6px;
+   margin-bottom: 20px;
+   font-style: italic;
+   font-size: 15px;
+  }
+
+  form {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-bottom: 16px;
+  }
+
+  input[type="text"] {
+   flex: 1;
+   padding: 12px;
+   border: 1px solid #5a5a5a;
+border-radius: 6px;
+   font-size: 16px;
+   background: white;
+   color: #1a1a1a;
+}
+
+  label {
+   display: flex;
+   align-items: center;
+   font-size: 15px;
+   color: #1a1a1a;
+}
+
+  button {
+   background-color: #C1AC9A;
+color: #1a1a1a;
+border: none;
+   padding: 10px 16px;
+   border-radius: 6px;
+   font-weight: 500;
+   cursor: pointer;
+   transition: all 0.2s;
+  }
+
+  button:hover {
+   background-color: #b3a089;
+transform: scale(1.02);
+  }
+
+  .urgente {
+   color: #8B2F3B !important;
+font-weight: 600;
+   background-color: rgba(139, 47, 59, 0.08);
+   padding: 2px 6px;
+   border-radius: 4px;
+  }
+
+  .hecha {
+   text-decoration: line-through;
+   color: #333;
+opacity: 0.7;
+  }
+
+  ul {
+   list-style: none;
+   padding: 0;
+  }
+
+  li {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+   padding: 14px 16px;
+   margin: 8px 0;
+   background-color: rgba(255, 255, 255, 0.14);
+   border-left: 4px solid #C1AC9A;
+border-radius: 4px;
+   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+   line-height: 1.5;
+  }
+
+  .dot {
+   width: 7px;
+   height: 7px;
+   background-color: #5a5a5a;
+border-radius: 50%;
+   flex-shrink: 0;
+  }
+
+  .task-text {
+   flex: 1;
+   min-width: 0;
+  }
+
+  .actions {
+   display: flex;
+   gap: 8px;
+   margin-left: 16px;
+  }
+
+  .actions button {
+   padding: 6px 10px;
+   font-size: 14px;
+  }
+
+  .actions button[style*="color"] {
+   color: #8B2F3B !important;
+}
+
+  .actions button[style*="color"]:hover {
+   background-color: rgba(139, 47, 59, 0.1);
+  }
+ </style>
 </head>
 <body>
-    <h1>Lista de tareas</h1>
+ <div class="container">
+  <h1>Lista de tareas</h1>
 
-    <?php if ($mensaje): ?>
-<p><em><?= htmlspecialchars($mensaje) ?></em></p>
-    <?php endif; ?>
-<!-- Formulario para añadir -->
-    <form method="post">
-        <input type="hidden" name="accion" value="nueva">
-        <input type="text" name="texto" placeholder="Escribe una tarea" required>
-        <label><input type="checkbox" name="urgente"> ¿Urgente?</label>
-        <button type="submit">Añadir</button>
-    </form>
+  <?php if ($mensaje): ?>
+<div class="mensaje"><?= htmlspecialchars($mensaje) ?></div>
+  <?php endif; ?>
 
-    <ul>
-        <?php foreach ($tareas as $tarea): ?>
-<li class="<?= $tarea->estaHecha() ? 'hecha' : '' ?> <?= $tarea->getTipo() === 'urgente' ? 'urgente' : '' ?>">
-                <?= htmlspecialchars($tarea->getEtiqueta()) ?>
+  <form method="post">
+   <input type="hidden" name="accion" value="nueva">
+   <input type="text" name="texto" placeholder="Escribe una tarea" required>
+   <label><input type="checkbox" name="urgente"> ¿Urgente?</label>
+   <button type="submit">Añadir</button>
+  </form>
 
-                <!-- Botón Completar (solo si no está hecha) -->
-                <?php if (!$tarea->estaHecha()): ?>
-                    <form method="post" style="display:inline;">
-                        <input type="hidden" name="accion" value="completar">
-                        <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
-                        <button type="submit">Hecha</button>
-                    </form>
-                <?php endif; ?>
-
-                <!-- Botón Borrar -->
-                <form method="post" style="display:inline;">
-                    <input type="hidden" name="accion" value="borrar">
-                    <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
-                    <button type="submit" style="color:red;">Borrar</button>
-                </form>
-            </li>
-        <?php endforeach; ?>
-    </ul>
+  <ul>
+   <?php foreach ($tareas as $tarea): ?>
+    <li>
+     <span class="dot"></span>
+     <div class="task-text <?= $tarea->estaHecha() ? 'hecha' : '' ?> <?= $tarea->getTipo() === 'urgente' ? 'urgente' : '' ?>">
+      <?= htmlspecialchars($tarea->getEtiqueta()) ?>
+     </div>
+     <div class="actions">
+      <?php if (!$tarea->estaHecha()): ?>
+       <form method="post" style="display:inline;">
+        <input type="hidden" name="accion" value="completar">
+        <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+        <button type="submit">Hecha</button>
+       </form>
+      <?php endif; ?>
+      <form method="post" style="display:inline;">
+       <input type="hidden" name="accion" value="borrar">
+       <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+       <button type="submit" style="color:#8B2F3B;">Borrar</button>
+      </form>
+     </div>
+    </li>
+   <?php endforeach; ?>
+  </ul>
+ </div>
 </body>
 </html>
