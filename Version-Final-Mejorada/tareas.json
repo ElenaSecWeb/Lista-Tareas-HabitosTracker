@@ -1,1 +1,33 @@
-[]
+[
+    {
+        "id": 1,
+        "texto": "escribir a profesores",
+        "hecha": false,
+        "tipo": "fecha",
+        "fechaLimite": "2026-12-04"
+    },
+    {
+        "id": 2,
+        "texto": "Llamar a Digestivo",
+        "hecha": false,
+        "tipo": "urgente"
+    },
+    {
+        "id": 3,
+        "texto": "Llamar a Digestivo",
+        "hecha": false,
+        "tipo": "urgente"
+    },
+    {
+        "id": 4,
+        "texto": "Llamar a Digestivo",
+        "hecha": false,
+        "tipo": "urgente"
+    },
+    {
+        "id": 5,
+        "texto": "comprar muñeco nieve decoración",
+        "hecha": false,
+        "tipo": "urgente"
+    }
+]
