@@ -16,6 +16,12 @@ class TareaConFecha extends Tarea
         return $this->fechaLimite;
     }
 
+    // ✅ Ahora sí: este método garantiza que se guarde como 'fecha'
+public function getTipo(): string
+    {
+        return 'fecha';
+    }
+
     public function getEtiqueta(): string
     {
         $base = parent::getEtiqueta();
