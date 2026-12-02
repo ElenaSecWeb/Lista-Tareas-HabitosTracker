@@ -1,32 +1,8 @@
 [
     {
-        "id": 1000,
-        "texto": "Llamar a Digestivo",
-        "hecha": false,
-        "tipo": "urgente"
-    },
-    {
-        "id": 1001,
-        "texto": "escribir a profesores",
-        "hecha": false,
-        "tipo": "urgente"
-    },
-    {
-        "id": 1003,
-        "texto": "comprar muñeco nieve decoración",
-        "hecha": false,
+        "id": 1,
+        "texto": "Estudiar. POO",
+        "hecha": true,
         "tipo": "normal"
-    },
-    {
-        "id": 1004,
-        "texto": "pasar fechas a agenda",
-        "hecha": false,
-        "tipo": "normal"
-    },
-    {
-        "id": 1005,
-        "texto": "entrenar",
-        "hecha": false,
-        "tipo": "urgente"
     }
 ]
